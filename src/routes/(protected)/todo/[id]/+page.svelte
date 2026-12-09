@@ -1,14 +1,16 @@
 <script lang="ts">
     import type { PageProps } from './$types';
     import { Badge } from '#lib/components/ui/badge/index.js';
+    import { Button } from '#lib/components/ui/button/index.js';
     import {
         Card,
         CardContent,
         CardHeader,
         CardTitle
     } from '#lib/components/ui/card/index.js';
+    import { Textarea } from '#lib/components/ui/textarea/index.js';
 
-    let { data }: PageProps = $props();
+    let { data, form }: PageProps = $props();
 </script>
 
 <main class="mx-auto max-w-3xl space-y-6 p-6 sm:p-8">
@@ -22,13 +24,27 @@
 
     <Card>
         <CardHeader class="flex-row items-center justify-between gap-4">
-            <CardTitle>Task</CardTitle>
+            <CardTitle>Edit task</CardTitle>
             {#if data.todo.done}
                 <Badge variant="secondary">Done</Badge>
             {/if}
         </CardHeader>
         <CardContent>
-            <p class="whitespace-pre-wrap break-words">{data.todo.text}</p>
+            <form method="POST" action="?/save" class="space-y-4">
+                <Textarea
+                    name="text"
+                    value={data.todo.text}
+                    aria-label="Task description"
+                    class="min-h-40"
+                    required
+                />
+
+                {#if form?.message}
+                    <p class="text-sm text-destructive" role="alert">{form.message}</p>
+                {/if}
+
+                <Button type="submit">Save changes</Button>
+            </form>
         </CardContent>
     </Card>
 </main>

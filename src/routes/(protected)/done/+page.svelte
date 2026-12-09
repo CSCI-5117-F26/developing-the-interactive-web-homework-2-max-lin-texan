@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { PageProps } from './$types';
-    import { Badge } from '#lib/components/ui/badge/index.js';
+    import { Button } from '#lib/components/ui/button/index.js';
     import {
         Card,
         CardContent,
@@ -9,7 +9,7 @@
         CardTitle
     } from '#lib/components/ui/card/index.js';
 
-    let { data }: PageProps = $props();
+    let { data, form }: PageProps = $props();
 </script>
 
 <main class="mx-auto max-w-3xl space-y-6 p-6 sm:p-8">
@@ -23,6 +23,10 @@
             Back to active tasks
         </a>
     </header>
+
+    {#if form?.message}
+    <p class="text-sm text-destructive" role="alert">{form.message}</p>
+    {/if}
 
     {#if data.todos.length === 0}
         <Card>
@@ -38,17 +42,26 @@
         <ul class="space-y-3">
             {#each data.todos as todo (todo.id)}
                 <li>
-                    <a
-                        href={`/todo/${todo.id}`}
-                        class="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                        <Card class="flex-row items-center justify-between gap-4 p-4">
-                            <p class="min-w-0 flex-1 truncate text-muted-foreground line-through">
-                                {todo.text}
-                            </p>
-                            <Badge variant="secondary">Done</Badge>
-                        </Card>
-                    </a>
+                    <Card class="flex-row items-center justify-between gap-4 p-4">
+                        <a
+                            href={`/todo/${todo.id}`}
+                            class="block min-w-0 flex-1 truncate text-muted-foreground line-through"
+                        >
+                            {todo.text}
+                        </a>
+
+                        <form method="POST" action="?/delete">
+                            <input type="hidden" name="id" value={todo.id} />
+                            <Button
+                                type="submit"
+                                variant="destructive"
+                                size="sm"
+                                aria-label={`Delete ${todo.text}`}
+                            >
+                                Delete
+                            </Button>
+                        </form>
+                    </Card>
                 </li>
             {/each}
         </ul>
