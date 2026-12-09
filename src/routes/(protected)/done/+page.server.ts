@@ -22,6 +22,40 @@ export const load: PageServerLoad = async ({ parent }) => {
 };
 
 export const actions = {
+    restore: async ({ request }) => {
+        const session = await auth.api.getSession({
+            headers: request.headers
+        });
+
+        if (!session) {
+            redirect(303, '/');
+        }
+
+        const id = (await request.formData()).get('id');
+
+        if (typeof id !== 'string' || !ObjectId.isValid(id)) {
+            return fail(400, { message: 'Invalid task.' });
+        }
+
+        const result = await todos.updateOne(
+            {
+                _id: new ObjectId(id),
+                userId: session.user.id,
+                done: true
+            },
+            {
+                $set: {
+                    done: false,
+                    updatedAt: new Date()
+                }
+            }
+        );
+
+        if (result.matchedCount === 0) {
+            return fail(404, { message: 'Task not found.' });
+        }
+    },
+
     delete: async ({ request }) => {
         const session = await auth.api.getSession({
             headers: request.headers

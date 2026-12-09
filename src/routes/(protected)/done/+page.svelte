@@ -42,13 +42,25 @@
         <ul class="space-y-3">
             {#each data.todos as todo (todo.id)}
                 <li>
-                    <Card class="flex-row items-center justify-between gap-4 p-4">
+                    <Card class="flex-row items-center gap-3 p-4">
                         <a
                             href={`/todo/${todo.id}`}
                             class="block min-w-0 flex-1 truncate text-muted-foreground line-through"
                         >
                             {todo.text}
                         </a>
+
+                        <form method="POST" action="?/restore">
+                            <input type="hidden" name="id" value={todo.id} />
+                            <Button
+                                type="submit"
+                                variant="outline"
+                                size="sm"
+                                aria-label={`Restore ${todo.text} to active tasks`}
+                            >
+                                Restore
+                            </Button>
+                        </form>
 
                         <form method="POST" action="?/delete">
                             <input type="hidden" name="id" value={todo.id} />
