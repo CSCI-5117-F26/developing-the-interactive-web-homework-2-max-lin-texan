@@ -45,6 +45,11 @@
 
                 <Button type="submit">Save changes</Button>
             </form>
+            {#if !data.todo.done}
+                <form method="POST" action="?/complete">
+                    <Button type="submit" variant="outline">Mark as done</Button>
+                </form>
+            {/if}
         </CardContent>
     </Card>
 </main>

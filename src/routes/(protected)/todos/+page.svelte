@@ -20,7 +20,6 @@
             <h1 class="text-3xl font-bold tracking-tight">My tasks</h1>
             <p class="text-muted-foreground">Welcome, {data.user.name}.</p>
         </div>
-        <Button href="/done" variant="outline">Completed</Button>
     </header>
 
     <form method="POST" action="?/create" class="flex flex-col gap-3 sm:flex-row">

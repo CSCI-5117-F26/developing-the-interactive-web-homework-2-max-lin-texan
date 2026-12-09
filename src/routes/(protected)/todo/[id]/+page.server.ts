@@ -65,5 +65,37 @@ export const actions = {
         if (result.matchedCount === 0) {
             return fail(404, { message: 'Task not found.' });
         }
+    },
+    complete: async ({ request, params }) => {
+    const session = await auth.api.getSession({
+        headers: request.headers
+    });
+
+    if (!session) {
+        redirect(303, '/');
+    }
+
+    if (!ObjectId.isValid(params.id)) {
+        return fail(404, { message: 'Task not found.' });
+    }
+
+    const result = await todos.updateOne(
+        {
+            _id: new ObjectId(params.id),
+            userId: session.user.id
+        },
+        {
+            $set: {
+                done: true,
+                updatedAt: new Date()
+            }
+        }
+    );
+
+    if (result.matchedCount === 0) {
+        return fail(404, { message: 'Task not found.' });
+    }
+
+    redirect(303, '/done');
     }
 } satisfies Actions;
